@@ -1,0 +1,70 @@
+{% extends 'empbase.html' %}
+{% load static %}
+{% block emp %}
+<div class="container-fluid">
+   <div class="row">
+    <div class="col-sm-8 mx-auto">
+         <div class="card shadow rounded-3 p-2  text-center" style="background-color: hsl(213, 29%, 24%);">
+
+        <h1 class="text-light"><i class="fa fa-upload text-light shadow border p-3 rounded-3 f-2x"
+                style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> &nbsp; &nbsp; &nbsp; Initiate Your File</h1>
+    </div>
+
+    </div>
+   </div>
+
+    <div class="row g-4">
+        <div class="col-sm-8 mx-auto">
+            <div class="card text-light" style="background-color: hsl(213, 29%, 24%);">
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="col-sm-10 mx-auto mt-4 ">
+
+                        <label for="tit" class="form-label text-light">Title :</label>
+                        <input type="text" name="title" id="tit" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;" placeholder="Enter title of file" required>
+                    </div>
+
+
+                    <div class="col-sm-10 mx-auto mt-3">
+                        <label for="sub" class="form-label text-light">Subject :</label>
+                        <textarea name="subject" id="sub" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;" placeholder="Enter subject of file" required></textarea>
+                    </div>
+
+                    
+                        <div class="col-sm-10 mx-auto mt-3">
+                            <label for="fat" class="form-label text-light">Attach Your File :</label>
+                            <input type="file" name="file_attachment" id="fat" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;">
+                        </div>
+
+                        <div class="col-sm-10 mx-auto mt-3">
+                            <label for="" class="form-label text-light">Select Employee :</label>
+                            <h5 class="text-light">Forworded to:</h5>
+                            <select name="emp_select" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;" required>
+                                <option value="" selected disabled class="text-light">Select employee</option>
+                                {% for emp in employees %}
+                                <option value="{{ emp.email }}" class="text-light " style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;">{{ emp.empid }} --
+                                    {{ emp.name }} ({{ emp.department.dept_name }}) -- {{ emp.email }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <hr>
+                        <div class="col-sm-10 mx-auto mb-5">
+                            <button class="btn btn-outline-success bg-dark rounded-pill btn-hover btn-lg form-control">Initiate File</button>
+                        </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+{% endblock %}

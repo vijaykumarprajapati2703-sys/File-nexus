@@ -1,0 +1,85 @@
+{% extends 'adminbase.html' %}
+
+{% load static %}
+
+{% block admin %}
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-sm-10 mx-auto">
+            <div class="card shadow p-3" style="background-color: hsl(209, 59%, 24%);">
+                <h1 class="text-light"> <i class="fa fa-users text-light ms-3 shadow border p-3 rounded-3 f-2x"  style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> Add Employee</h1>
+            </div>
+            <div class="card  shadow p-4"   style="background-color: hsl(209, 59%, 24%);">
+
+
+                <form method="post" class="row" id="addEmpForm">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <label for="eid" class="form-label text-light">Employee ID :</label>
+                            <input type="text" name="empid" id="eid" class="form-control border-light text-light" style="background-color: hsl(209, 59%, 24%); border: 2px solid"
+                                placeholder="Employee ID" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="ename" class="form-label text-light">Employee Name :</label>
+                            <input type="text" name="name" id="ename" class="form-control border-light text-light" style="background-color: hsl(209, 59%, 24%); border: 2px solid"
+                                placeholder="Emplyee Name">
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="cn" class="form-label text-light">Contact NO:</label>
+                            <input type="number" name="contactno" id="cn" class="form-control border-light text-light" style="background-color: hsl(209, 59%, 24%); border: 2px solid"
+                                placeholder="contact" >
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="em" class="form-label text-light">Email :</label>
+                            <input type="email" name="email" id="em" class="form-control border-light text-light" style="background-color: hsl(209, 59%, 24%); border: 2px solid"
+                                placeholder="abc@gmail.com" >
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="dsig" class="form-label text-light">Designation :</label>
+                            <input type="text" name="designation" id="dsig" class="form-control border-light text-light" style="background-color: hsl(209, 59%, 24%); border: 2px solid"
+                                placeholder="Designations" >
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="dept" class="form-label text-light">Department :</label>
+
+                            <select name="department_id" id="dept" class="form-select border-3 border-light text-light" style="background-color: hsl(209, 59%, 24%); border: 2px solid">
+
+                                <option value="" selected disabled> Select Departmet</option>
+                                {% for d in departments  %}
+                                <option value="{{d.id}}">{{d.dept_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-12">
+
+                            <button id="addEmpBtn" type="submit" class="btn btn-success rounded-pill form-control mb-3" style="background-color: green;">Add</button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  // Prevent double / duplicate submissions (e.g. double-click, slow network
+  // while the notification email is being sent) which previously caused a
+  // second request to see the just-created email as "already registered".
+  document.getElementById('addEmpForm').addEventListener('submit', function (e) {
+    var btn = document.getElementById('addEmpBtn');
+    if (btn.dataset.submitted === 'true') {
+      // Already submitted once, block any further submit.
+      e.preventDefault();
+      return false;
+    }
+    btn.dataset.submitted = 'true';
+    btn.disabled = true;
+    btn.innerHTML = 'Adding...';
+  });
+</script>
+{% endblock %}

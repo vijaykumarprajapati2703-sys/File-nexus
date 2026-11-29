@@ -1,0 +1,42 @@
+{% extends 'empbase.html' %}
+{% load static %}
+{% block emp %}
+
+
+
+
+<div class="container-fluid">
+    <div class="card shadow rounded-3 p-2 " style="background-color: hsl(213, 29%, 24%);">
+            
+                        <h1 class="text-light"><i class="fa fa-lock text-light ms-3 shadow border p-3 rounded-3 f-2x"  style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> &nbsp; &nbsp; &nbsp; Change Your Password</h1>
+          </div>
+
+    <div class="row">
+        <div class="col-sm-6 mx-auto mt-5">
+            <div class="card p-4 shadow text-light" style="background-color: hsl(213, 29%, 24%);">
+
+                <h2 class="mb-4 text-center text-light">Change Password</h2>
+                <form method="post">
+                    {% csrf_token %}
+
+                    <label for="oldpwd" class="form-label text-light">Old password :</label>
+                    <input type="password" name="oldpwd" id="oldpwd" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid" placeholder="old password" required>
+
+                    <label for="newpwd" class="form-label text-light mt-3">New Password :</label>
+                    <input type="password" name="newpwd" id="newpwd" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid;" placeholder="new password" required>
+
+                    <label for="cnfpwd" class="form-label text-light mt-3">Confirm New Password :</label>
+                    <input type="password" name="cnfpwd" id="cnfpwd" class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid;  " placeholder="confirm new password" required>
+
+
+                    <button class="btn btn-outline-success rounded-pill bg-dark mt-4 w-100" type="submit">Change password</button>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

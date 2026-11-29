@@ -1,0 +1,43 @@
+{% extends 'empbase.html' %}
+{% load static %}
+{% block emp %}
+<div class="container-fluid">
+    <div class="row mt-3">
+       <div class="col-sm-8 mx-auto">
+         <div class="card shadow rounded-3 p-2  text-center" style="background-color: hsl(213, 29%, 24%);">
+
+            <h1 class="text-light"><i class="fa fa-user text-light ms-3 shadow border p-3 rounded-3 f-2x"
+                    style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i>&nbsp; &nbsp; &nbsp; Your Profile</h1>
+        </div>
+
+       </div>
+        <div class="col-sm-8 mx-auto" style="background-color: hsl(213, 29%, 24%);">
+            <div class="card p-4 shadow mt-3 text-light" style="background-color: hsl(213, 29%, 24%);">
+                <div class="text-center" >
+                    {% if emp.picture %}
+                    <img src="{{ emp.picture.url}}" alt="image" height="150px" class="rounded-3" style="border: 2px solid white;">
+
+                    {% else %}
+
+                    <img src="{% static 'admin/assets/images/user/avatar-2.jpg' %}" alt="image" height="150px"
+                        class="rounded-4">
+                    {% endif %}
+                </div>
+                <h5 class="text-light fw-bold ">Detail</h5>
+                <hr>
+                <p>ID : <b>{{emp.empid}}</b></p>
+                <p>Name : <b>{{emp.name}}</b></p>
+                <p>Email : <b>{{emp.email}}</b></p>
+                <p> Contact: <b>{{emp.contactno}}</b></p>
+                <p>Designation : <b>{{emp.designation}}</b></p>
+                <p>Department : <b>{{emp.department.dept_name}}</b></p>
+                <p>Address : <b>{{emp.address}}</b></p>
+                <hr>
+                <a href="{% url 'updateprofile' %}" class="btn btn-outline-success bg-dark btn-hover rounded-pill">Update Profile</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

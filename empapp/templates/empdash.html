@@ -1,0 +1,403 @@
+{% extends 'empbase.html' %}
+{% load static %}
+
+{% block emp %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Tracking Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .stat-card {
+      border-radius: 12px;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .card {
+      border-radius: 12px;
+      border: none;
+    }
+
+    .table thead th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #6c757d;
+      border-bottom: 2px solid #eee;
+    }
+
+    .badge-location {
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .status-row {
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+    }
+
+
+
+    .card {
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .card:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0px 0px 4px 0px #c3e6cb !important;
+    }
+
+
+    .btn {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0px 0px 4px 0px #c3e6cb !important;
+      transition: all 0.15s ease;
+      cursor: pointer;
+
+
+    }
+
+    .btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0px 0px 4px 0px #c3e6cb !important;
+    }
+
+
+    .btn,
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"] {
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+
+    .btn:active,
+    button:active,
+    input[type="button"]:active,
+    input[type="submit"]:active,
+    input[type="reset"]:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.2) !important;
+      filter: brightness(0.95);
+    }
+
+
+    .btn:focus,
+    button:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+    }
+
+
+    .btn:disabled:active,
+    button:disabled:active {
+      transform: none;
+      box-shadow: none;
+      filter: none;
+    }
+
+
+    .card {
+      transition: all 0.15s ease !important;
+    }
+
+    .card[role="button"]:active,
+    .card.clickable:active,
+    .login-card:active {
+      transform: translateY(4px) scale(0.98) !important;
+      box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.15) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid">
+
+    <div class="p-4">
+
+      <!-- Welcome banner -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <div class="card shadow" style="background-color:#193E61;">
+            <div class="card-body">
+              <h3 class="mb-1 text-light fw-bold"><span id="greeting-text">Welcome</span>, {{ emp.name }}</h3>
+              <p class="mb-0 text-light" style="opacity:0.85;font-size:0.9rem;" id="live-datetime"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 1: Main Stat Cards -->
+      <div class="row g-3 mb-3">
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card stat-card shadow">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="text-muted mb-1">Total Files</h6>
+                <h3 class="mb-0">{{file_init}}</h3>
+                <small class="text-muted">All time received</small>
+              </div>
+              <div class="stat-icon bg-primary-subtle text-primary">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card stat-card shadow">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="text-muted mb-1">Pending Files</h6>
+                <h3 class="mb-0">{{pending_files}}</h3>
+                <small class="text-muted">Action required</small>
+              </div>
+              <div class="stat-icon bg-warning-subtle text-warning">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card stat-card shadow">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="text-muted mb-1">Forwarded Files</h6>
+                <h3 class="mb-0">{{forwarded_files}}</h3>
+                <small class="text-muted">Sent to others</small>
+              </div>
+              <div class="stat-icon bg-info-subtle text-info">
+                <i class="fa-solid fa-paper-plane"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="card stat-card shadow">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="text-muted mb-1">Completed Files</h6>
+                <h3 class="mb-0">{{closed_files}}</h3>
+                <small class="text-muted">Closed / resolved</small>
+              </div>
+              <div class="stat-icon bg-success-subtle text-success">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Today's new files -->
+      <div class="row g-3 mb-3">
+
+        <div class="col-md-12">
+          <div class="card stat-card shadow border-start border-4 border-secondary">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="text-muted mb-1"><i class="fa-solid fa-calendar-day me-1"></i>Today's New Files</h6>
+                <h3 class="mb-0">{{todays_files}}</h3>
+                <small class="text-muted">Received today</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 3: Current File Status + Where is the File Now -->
+      <div class="row g-3 mb-3">
+
+        <!-- Current File Status -->
+        <div class="col-md-4">
+          <div class="card shadow h-100">
+            <div class="card-body">
+              <h6 class="card-title mb-3">Current File Status</h6>
+
+              <div class="status-row d-flex justify-content-between align-items-center">
+                <span><span class="badge bg-warning me-2">&nbsp;</span>Pending</span>
+                <span class="fw-bold">{{pending_files}}</span>
+              </div>
+              <div class="status-row d-flex justify-content-between align-items-center">
+                <span><span class="badge bg-info me-2">&nbsp;</span>In Process</span>
+                <span class="fw-bold">{{in_process_files}}</span>
+              </div>
+              <div class="status-row d-flex justify-content-between align-items-center">
+                <span><span class="badge bg-success me-2">&nbsp;</span>Completed</span>
+                <span class="fw-bold">{{closed_files}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Where is the File Now -->
+        <div class="col-md-8">
+          <div class="card shadow h-100">
+            <div class="card-body">
+              <h6 class="card-title mb-3"><i class="fa-solid fa-location-dot text-danger me-1"></i>Where is the File Now
+              </h6>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>File No.</th>
+                      <th>Subject</th>
+                      <th>Current Location</th>
+                      <th>Since</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for file in tracked_files %}
+                    <tr>
+                      <td>{{ file.file_no }}</td>
+                      <td>{{ file.title }}</td>
+                      <td><span class="badge badge-location bg-info-subtle text-dark">{{ file.location }}</span></td>
+                      <td>{{ file.since|timesince }} ago</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="4" class="text-center text-muted">No files currently forwarded</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 4: Recent Files Table -->
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="card-title mb-0 fw-bold">Recent Files</h6>
+                <a href="{% url 'viewfiles' %}" class="btn btn-sm btn-outline-primary">View All Files</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>File No.</th>
+                      <th>Subject</th>
+                      <th>From</th>
+                      <th>Received Date</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for file in recent_files %}
+                    <tr>
+                      <td>{{ file.file_no }}</td>
+                      <td>{{ file.title }}</td>
+                      <td>{{ file.initiated_by.department.dept_name }}</td>
+                      <td>{{ file.created_at|date:"d-M-Y" }}</td>
+                      <td>
+                        {% if file.status == "OPEN" %}<span class="badge bg-warning-subtle text-dark">
+                          {{file.get_status_display }}</span>
+                        {% elif file.status == 'IN_PROGRESS' %}<span class="badge bg-info-subtle text-dark">{{
+                          file.get_status_display }}</span>
+                        {% elif file.status == 'CLOSED' %}<span class="badge bg-success-subtle text-dark">{{
+                          file.get_status_display }}</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a href="{{ file.file_attachment.url }}" target="_blank"><button
+                            class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></button></a>
+                        {% if file.current_holder_id != emp.id %}
+                        <button class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">No recent files</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Time-based greeting ("Good Morning / Afternoon / Evening / Night") + live clock
+    function updateGreeting() {
+      var now = new Date();
+      var hour = now.getHours();
+      var greeting = "Good Evening";
+      if (hour < 12) {
+        greeting = "Good Morning";
+      } else if (hour < 17) {
+        greeting = "Good Afternoon";
+      } else if (hour < 21) {
+        greeting = "Good Evening";
+      } else {
+        greeting = "Good Night";
+      }
+
+      var greetEl = document.getElementById('greeting-text');
+      if (greetEl) { greetEl.textContent = greeting; }
+
+      var dtEl = document.getElementById('live-datetime');
+      if (dtEl) {
+        dtEl.textContent = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) +
+          '  |  ' + now.toLocaleTimeString();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      updateGreeting();
+      setInterval(updateGreeting, 1000);
+    });
+  </script>
+
+</body>
+
+</html>
+{% endblock %}

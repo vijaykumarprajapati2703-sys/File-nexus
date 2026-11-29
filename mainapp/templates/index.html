@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+<title>home</title>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid outer sticky-center">
+    <div class="row">
+
+        <div class="col-sm-8 mx-auto mt-5 at2 mb-5">
+            <div class="row ">
+                <div class="col-sm-6 u9 ">
+
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="card mt-5 ms-5 mx-auto rounded-5">
+                                <img src="{% static 'img/filenexus.png' %}" alt="images " class="p-2 rounded-5" style="background-color: hsl(142, 40%, 31%);">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <b class="fw-bold ">
+                                <h1 class="fw-bold text-light mt-5  fs-40 ms-5">File <span style="color: rgb(207, 207, 34);">Nexus</span> 
+                                </h1>
+                            </b>
+                            <p class="text-light ms-5">Secure digital platform for official file upload, <br>approvals,
+                                department workflow <br>and real-time tracking.
+                            </p>
+                        </div>
+                        <div class="row ms-4 mt-2 text-light">
+                            <div class="col-sm-10">
+                                <i class="bi bi-file-earmark-lock ua fs-30 me-3 boeder bg-light text-dark fw-bold fs-50 rounded-5"></i> <b class="mms-2"></b>Secure File
+                                    Management</b>
+
+ 
+                            </div>
+                            <div class="col-sm-10 mt-3">
+                                <i class="bi bi-geo-alt ua me-3 boeder bg-light text-dark fw-bold fs-50 rounded-5 "></i>Real-time Tracking
+                            </div>
+                                                       
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+
+
+                <div class="col-sm-6 u6 bg-light"
+                    style="height:600px; border-radius: 0px 30px 30px 0px; border-top:5px solid green;">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="card  u7 ms-5 mt-4 text-success fw-bold ">
+                                <b>
+                                    <h6 class="card-title mt-2 ms-1 text-dark fw-bold ">FileNexus</h6>
+                                </b>
+                            </div>
+                        </div>
+                        <div class="col-sm-10">
+                            <h1 class="mt-3 ms-5"><b>Official Portal</b></h1>
+                            <p class="ms-5">Please select your login type to continue.</p>
+                        </div>
+
+
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col-sm-10 ">
+                            <div class="card shadow ms-5 rounded-5 u3">
+                                <div class="card-body">
+                                    <a href="{% url 'adminlogin' %}" class="text-decoration-none text-dark">
+                                        <h5 class="card-title "><i class="bi rounded-5 u4  bi-person-fill-lock bg-primary-subtle"></i>
+                                        </h5>
+                                        <p class="card-text fw-bold">
+                                            <h3> <b class="text-dark fw-bold">Admin Login</b></h3>
+                                        </p>
+                                        <p class="text-dark-subtel">Manage user, departments and file.</p>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-10">
+                            <div class="card u3  ms-5 mt-4 shadow rounded-5">
+                                <div class="card-body">
+                                    <a href="{% url 'userlogin'%}" class="text-decoration-none text-dark">
+                                        <h5 class="card-title "><i class="bi u1 bi-person-fill bi-2x "></i>
+                                        </h5>
+                                        <p class="card-text fw-bold">
+                                            <h3> <b class="text-dark fw-bold mb-0">User Login</b></h3>
+                                        </p>
+                                        <p>Upload, update and move your files</p>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+    </div>
+
+
+    {% endblock %}

@@ -1,0 +1,239 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+{% block admin %}
+
+<!-- Stat Cards -->
+<div class="container-fluid">
+  <div class="row">
+    <div class="row">
+      <div class="col-sm-12 ms-2 mt-2 border-info">
+        <div class="card shadow rounded-3 p-4 " sticky style="background-color:#193E61 ;">
+          <h2 class="ms-4 fw-bold text-light "><span id="greeting-text">Welcome</span>, Admin Head Office</h2>
+          <p class="text-light ms-4">This is the Head offiece dashbord of admin add delete and manage deparments and
+            your employees and files.</p>
+          <p class="text-light ms-4 mb-0" id="live-datetime" style="opacity:0.85;font-size:0.9rem;"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+      <div class="card p-4 shadow rounded-4 mt-5 shadow">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted mb-1 ">Total Files</p>
+            <h3 class="mb-0 ">{{ total_files }}</h3>
+          </div>
+          <div class="avtar avtar-s rounded-5 text-light" style="background-color: #193E61;">
+            <i class="ti ti-files f-24"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+      <div class="card p-4 shadow rounded-4 mt-5">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted mb-1  ">Pending Files</p>
+            <h3 class="mb-0 ">{{ pending_files }}</h3>
+          </div>
+          <div class="avtar avtar-s text-light rounded-5" style="background-color: #193E61;">
+            <i class="ti ti-clock f-24"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+      <div class="card p-4 shadow rounded-4 mt-5 ">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted mb-1">In Process</p>
+            <h3 class="mb-0 ">{{ inprocess_files }}</h3>
+          </div>
+          <div class="avtar avtar-s text-light rounded-5 " style="background-color: #193E61;">
+            <i class="ti ti-refresh f-24"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4 ">
+      <div class="card p-4 shadow rounded-4 mt-5 ">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted mb-1">Completed Files</p>
+            <h3 class="mb-0">{{ completed_files }}</h3>
+          </div>
+          <div class="avtar avtar-s text-light rounded-5" style="background-color: #193E61;">
+            <i class="ti ti-circle-check f-24"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-6 col-xl-4 ">
+      <div class="card p-4 shadow rounded-4 mt-5 ">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted mb-1 ">Total Department</p>
+            <h3 class="mb-0 ">{{ total_departments }}</h3>
+          </div>
+          <div class="avtar avtar-s text-light rounded-5" style="background-color: #193E61;">
+            <i class="ti ti-color-swatch f-24"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-6 col-xl-4 ">
+      <div class="card p-4 shadow rounded-4 mt-5">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted mb-1 ">Total employee</p>
+            <h3 class="mb-0">{{ total_employees }}</h3>
+          </div>
+          <div class="avtar avtar-s rounded-5 text-light" style="background-color: #193E61;">
+            <i class="ti ti-users f-24"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+
+</div>
+
+<div class="row">
+
+  <div class="col-sm-4 ms-5 text-light">
+    <div class="card shadow rounded-3 mt-5">
+      <div class="card-header " style="background-color: #193E61;">
+        <h5 class="mb-0 fw-bold text-light">Files by Status</h5>
+      </div>
+      <div class="card-body bg-info-subtle">
+        <div id="file-status-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script>
+    var chart;
+
+    function loadChart() {
+      fetch("{% url 'status_chart_data_api' %}")
+        .then(response => response.json())
+        .then(data => {
+          if (chart) {
+            chart.updateOptions({
+              series: data.series,
+              labels: data.labels
+            });
+          } else {
+            var options = {
+              chart: { type: 'donut', height: 300 },
+              series: data.series,
+              labels: data.labels,
+              colors: ['#f9c74f', '#577590', '#43aa8b'],
+              legend: { position: 'bottom' }
+            };
+            chart = new ApexCharts(document.querySelector("#file-status-chart"), options);
+            chart.render();
+          }
+        })
+        .catch(err => console.error("Chart load error:", err));
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadChart();
+      setInterval(loadChart, 10000);
+    });
+  </script>
+
+  <script>
+    // Time-based greeting ("Good Morning / Afternoon / Evening / Night") + live clock
+    function updateGreeting() {
+      var now = new Date();
+      var hour = now.getHours();
+      var greeting = "Good Evening";
+      if (hour < 12) {
+        greeting = "Good Morning";
+      } else if (hour < 17) {
+        greeting = "Good Afternoon";
+      } else if (hour < 21) {
+        greeting = "Good Evening";
+      } else {
+        greeting = "Good Night";
+      }
+
+      var greetEl = document.getElementById('greeting-text');
+      if (greetEl) { greetEl.textContent = greeting; }
+
+      var dtEl = document.getElementById('live-datetime');
+      if (dtEl) {
+        dtEl.textContent = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) +
+          '  |  ' + now.toLocaleTimeString();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      updateGreeting();
+      setInterval(updateGreeting, 1000);
+    });
+  </script>
+  <div class="col-sm-7">
+    <div class="card shadow rounded-3 mt-5">
+      <div class="card-header d-flex align-items-center justify-content-between " style="background-color: #193E61;">
+        <h5 class="mb-0 text-light">Recent Files</h5>
+        <a href="{% url 'allfiles' %}" class="btn btn-sm " style="background-color: rgb(148, 177, 16);">View All</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 b-info">
+            <thead>
+              <tr class="bg-info-subtle">
+                <th>File No.</th>
+                <th>Department</th>
+                <th>Assigned To</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for file in recent_files %}
+              <tr>
+                <td>{{ file.file_no }}</td>
+                <td>{{ file.current_holder.department.dept_name }}</td>
+                <td>{{ file.current_holder.name }}</td>
+                <td>
+                  {% if file.status == 'CLOSED' %}
+                  <span class="badge bg-success">{{ file.get_status_display }}</span>
+                  {% elif file.status == 'OPEN' %}
+                  <span class="badge bg-warning">{{ file.get_status_display }}</span>
+                  {% else %}
+                  <span class="badge bg-info">{{ file.get_status_display }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ file.created_at|date:"d M Y" }}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5" class="text-center py-4 text-muted">No files found</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{% endblock %}

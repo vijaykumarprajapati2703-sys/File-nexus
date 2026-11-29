@@ -1,0 +1,68 @@
+{% extends 'empbase.html' %}
+{% load static %}
+{% block emp %}
+<div class="row">
+    <div class="col-sm-12 mx-auto">
+         <div class="card shadow rounded-3 p-2  text-center" style="background-color: hsl(213, 29%, 24%);">
+
+        <h1 class="text-light"><i class="fa fa-download text-light shadow border p-3 rounded-3 f-2x"
+                style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> &nbsp; &nbsp; &nbsp; ALL RECEIVED FILES</h1>
+    </div>
+
+    </div>
+   </div>
+
+
+<div class="row">
+    <div class="col-sm-12 mx-auto">
+
+        <div class="card p-4 text-ligh" style="background-color: hsl(213, 29%, 24%);">
+            <table class="table text-light table-hover ">
+
+                <tr style="background-color: hsl(212, 23%, 16%);" >
+                    <th class="text-light">File ID</th>
+                    <th class="text-light">Title</th>
+                    <th class="text-light">Subject</th>
+                    <th class="text-light">Initiated  by</th>
+                    <th class="text-light">status</th>
+                    <th class="text-light">File attachment</th>
+                    <th class="text-light">Action</th>
+                </tr>
+
+            {% for f in files %}
+
+            <tr >
+                <td class="text-light">{{f.file_no}}</td>
+                <td class="text-light">{{f.title}}</td>
+                <td class="text-light">{{f.subject}}</td>
+                <td class="text-light">{{f.initiated_by.name}}</td>
+                <td class="text-light">{{f.status}}</td>
+                <td class="text-light">
+                    
+                    {% if f.file_attachment %}
+                    <a href="{{f.file_attachment.url}}" target="_blank" class="btn btn-dark bg-primary rounded-pill"> View files</a>
+                    {% else %}
+                    <span class="text-muted">No attachment</span>
+                    {% endif %}
+
+                    
+                    
+                 </td>
+                 <td>
+
+                    <a href="{% url 'filedetails' fid=f.file_no %}" class="btn btn-sm rounded-pill bg-dark btn-primary"> <i class="ti ti-eye"></i> View Details</a>
+
+                    {% if f.initiated_by.id == emp.id %}
+                    <a href="{% url 'closefile' fid=f.file_no %}" class="btn btn-sm rounded-pill bg-dark btn-danger mt-3"> <i class="ti ti-close"></i> Close</a>
+                    {% endif %}
+                 </td>
+            
+            </tr>
+            {% endfor %}
+
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

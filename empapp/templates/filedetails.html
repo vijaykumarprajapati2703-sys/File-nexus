@@ -1,0 +1,129 @@
+{% extends 'empbase.html' %}
+{% load static %}
+{% block emp %}
+
+    <div class="row">
+    
+        <div class="card shadow p-2"><h1>
+    Track History
+        </h1>
+
+</div>
+    <div class="col-sm-8">
+        <div class="card p-4 shadow">
+            <h4>File NO - {{file.file_no}}</h4>
+            <table class="table">
+                <tr>
+                    <th>Title</th>
+                    <td>{{file.title}}</td>
+                </tr>
+                <tr>
+                    <th>Subject</th>
+                    <td>{{file.subject}}</td>
+                </tr>
+                <tr>
+                    <th>Initiated by</th>
+                    <td>{{file.initiated_by.name}}</td>
+                </tr>
+                <tr>
+                    <th>Current holder</th>
+                    <td>{{file.current_holder.name}}</td>
+                </tr>
+                <tr>
+                    <th>status</th>
+                    <td>{{file.status}}</td>
+                </tr>
+                <tr>
+                    <th>Intiated Date</th>
+                    <td>{{file.created_at}}</td>
+                </tr>
+                <tr>
+                    <th>File Attachment</th>
+                    <td>
+                        {% if file.file_attachment %}
+                        <a href="{{file.file_attachment.url}}" target="_blank"> View files</a>
+                        {% else %}
+                        <span class="text-muted">No attachment</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+        </div></div>
+
+
+
+         {% if file.status == "OPEN" %}
+    <div class="col-sm-4">
+        <div class="card p-4 shadow">
+            <h4>Forward</h4>
+            <hr>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="card p-2">
+                    <h5>From</h5>
+                    <h6>{{emp.name}} ({{emp.email}})--({{emp.department.dept_name}})</h6>
+                </div>
+                <div class="card p-2">
+                    <h6>To</h6>
+                    <select name="emp_email" class="form-select">
+                        <option value="" selected disabled>Select employee</option>
+                        {% for employee in employees %}
+                        <option value="{{ employee.email }}">
+                            {{ employee.name }} ({{ employee.department.dept_name }}) -- {{ employee.email }}-{{ employee.designation }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="card p-2">
+                    <h6>Action</h6>
+                    <select name="action" class="form-select">
+                        <option value="" selected disabled>Action</option>
+                        <option value="FORWARD">Forward</option>
+                        <option value="RETURN">Return</option>
+                        <option value="CLOSE">Close</option>
+                    </select>
+                </div>
+                <div class="card p-2">
+                    <h6>Remark</h6>
+                    <textarea name="remarks" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mt-2">Send</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-sm-4">
+        <div class="caed p-4 shadow fw-bold fs-100 bg-danger-subtle" style="font-size: 40px;">This file is closed</div>
+    </div>
+    {% endif %}
+
+
+
+
+
+
+        <div class="card p-4 shadow mt-3">
+            <h4>Track History :</h4>
+
+            {% for fm in file_movements %}
+            <div class="card p-3 shadow mt-2">
+                <p><i class="ti ti-calendar"></i> {{fm.moved_at}}</p>
+                <p class="fw-bold">
+                    From : {{ fm.from_employee.name }} ({{ fm.from_employee.email }})-({{ fm.from_employee.designation }})
+                    <br><i class="ti ti-arrow-down fw-bold"></i>
+                    <br>To : {{fm.to_employee.name}} ({{fm.to_employee.email}})-({{fm.to_employee.designation}})
+                </p>
+                <p>Action : {{fm.action}}</p>
+                <p>Remarks : {{fm.remarks}}</p>
+            </div>
+            {% empty %}
+            <p class="text-muted mt-2">No movement history yet.</p>
+            {% endfor %}
+        </div>
+    
+       </div>
+
+
+{% endblock%}

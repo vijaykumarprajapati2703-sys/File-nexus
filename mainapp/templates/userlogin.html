@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+<title>User Login</title>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid outer sticky-center">
+    <div class="row">
+
+        <div class="col-sm-8 mx-auto mt-5 at2 mb-5">
+            <div class="row ">
+                <div class="col-sm-6" style=" border-radius: 30px 0px 0px 30px;  background-color:#1a7c4998;">
+
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="card mt-5 ms-5 mx-auto rounded-5">
+
+                                <img src="{% static 'img/filenexus.png' %}" alt="images " class="p-2 rounded-5" style="background-color: hsl(142, 40%, 31%);">
+
+                            </div>
+                        </div>
+                        <div class="row ">
+                            
+                                <h1 class="fw-bold text-light mt-5 ms-5 fs-40"><span style="color: rgb(207, 207, 34);">File</span> Nexus
+                                </h1>
+                            
+                            <p class="text-light ms-5">Secure digital platform for official file upload, <br>approvals,
+                                department workflow <br>and real-time tracking.
+                            </p>
+                        </div>
+                        <div class="row ms-4 mt-2 text-light">
+                            <div class="ol-sm-10"><i
+                                    class="bi bi-file-earmark-lock2  fs-30 border border-2  text-dark fw-bold rounded rounded-5" style="background-color: rgb(207, 207, 34); font-size: 25px;"></i>
+                                <b class="ms-3"><span style="color: rgb(207, 207, 34);">Secure</span> File
+                                    Management</b><br><br>
+
+                                <i
+                                    class="bi bi-geo-alt  border border-2  text-dark   fw-bold rounded rounded-5" style="background-color: rgb(207, 207, 34); font-size: 25px;"></i><b
+                                    class="ms-3">Real-time <span style="color: rgb(207, 207, 34);">Tracking</span></b>
+                                <br><br>
+                                <i
+                                    class="bi bi-person-check-fill fs-30 border border-2   text-dark fw-bold rounded rounded-5" style="background-color:rgb(207, 207, 34) ; font-size: 25px;"></i><b
+                                    class="ms-3">User
+                                    <span style="color: rgb(207, 207, 34);">Authentication</span></b>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+
+
+                <div class="col-sm-6 bg-light   "
+                    style=" border-radius: 0px 30px 30px 0px; border-top:5px solid green;">
+                    <div class="row">
+                        <div class="col-sm-3 ms-4 mt-4">
+                            <div class="card  text-dark fw-bold"
+                                style=" background-color: #E7F4EC; border-color: #c3e6cb;">
+                                
+                                    <h6 class="card-title mt-2 fw-bold ms-3">FileNexus</h6>
+                                
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-11"><h1 class="mt-3 ms-4 fw-bold">User Login</h1>
+                        <p class="ms-4">Enter your credentials to access the dashboard.</p>
+</div>
+                        </div>
+
+
+                        {% if messages %}
+                        {% for m in messages %}
+
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            {{m}}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+
+
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-sm-11 ms-2">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <div class="form-group mt-5">
+                                        <label for="username" class="ms-4 fw-bold">
+                                            <h5> Username / Email </h5>
+                                        </label>
+                                        <div class="field-wrap ms-4">
+                                            <input type="text" class="form-control u15 p-2" id="username" name="username"
+                                                placeholder="Username or Email" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group mt-4">
+                                        <label for="password" class="ms-4">
+                                            <h5><b>Password</b></h5>
+                                        </label>
+                                        <div class="password-wrap ms-4">
+                                            <input type="password" class="form-control u15 p-2" id="password"
+                                                name="password" placeholder="Password" required>
+                                            <button type="button" class="eye-btn" onclick="togglePass()">
+                                                <i class="bi bi-eye-slash" id="eyeIcon"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+
+
+                                    <input type="checkbox" class="ms-4 mt-3 " required>&nbsp; &nbsp;Remember me &nbsp;
+                                    &nbsp; &nbsp;
+                                    &nbsp; &nbsp;<a href="{% url 'forgotpassword' %}" class="text-decoration-none ms-5 text-dark fw-bold">Forgot
+                                            password?</a>
+
+                                    <button type="submit" class="btn btn-success mt-5 form-control u16 ms-4 p-2"><b><i
+                                                class="bi bi-box-arrow-in-right"
+                                                style="margin-right: 10px;"></i>Login</b>
+                                    </button><br>
+                                    <div class="row">
+                                        <div class="col-sm-10 text-center mt-4">
+                                            <a href="{% url 'login' %}"
+                                                class="text-decoration-none ms-5  text-dark text-center fw-bold"> <i
+                                                        class="bi bi-box-arrow-left"></i> &nbsp; Back to Portal</a>
+
+                                        </div>
+
+                                        <div class="row mb-3 text-center">
+                                            <p class="fs-20 mb-4 ms-4 text-muted" style="font-size: 12px;">© 2026 FileNexus. All Rights Reserved.
+                                            </p>
+
+
+
+                                        </div>
+                                    </div>
+
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+</div>
+</div>
+
+
+
+{% endblock %}

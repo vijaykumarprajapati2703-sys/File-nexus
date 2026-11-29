@@ -1,0 +1,64 @@
+{% extends 'empbase.html' %}
+{% load static %}
+{% block emp %}
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-sm-10 mx-auto">
+          <div class="card shadow rounded-3 p-2 " style="background-color: hsl(213, 29%, 24%);">
+            
+                        <h1 class="text-light"><i class="fa fa-user text-light ms-3 shadow border p-3 rounded-3 f-2x"  style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> &nbsp; &nbsp; &nbsp; Update Your Profile</h1>
+          </div>
+            <div class="card  shadow p-4" style="background-color:hsl(213, 30%, 24%);">
+
+
+                <form method="post"   enctype="multipart/form-data"class="row">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <label for="eid" class="form-label text-light">Employee ID :</label>
+                            <input type="text" name="empid" value="{{emp.id}}" id="eid" class="form-control border-light"style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;"
+                                placeholder="Employee ID" readonly>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="ename" class="form-label text-light">Employee Name :</label>
+                            <input type="text" name="name" value="{{emp.name}}" id="ename"
+                                class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;" placeholder="Employee Name">
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="cn" class="form-label text-light">Contact NO:</label>
+                            <input type="number" name="contactno" value="{{emp.contactno}}" id="cn"
+                                class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;" placeholder="contact">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="em" class="form-label text-light">Email :</label>
+                            <input type="email" name="email" value="{{emp.email}}" id="em"
+                                class="form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;" placeholder="abc@gmail.com" readonly>
+                        </div>
+                        <div class="col-sm-10">
+                            <label for="pic" class="form-label text-light">Profile picture(Leave Blank for same picture):</label>
+                            <input type="file" name="picture" class="form-control border-light" id="pic" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;">
+                        </div>
+
+                        <div class="col-sm-12">
+                            <label for="add" class="form-label text-light">Address :</label>
+                            <textarea name="address" id="add"
+                                class=" form-control border-light" style="background-color: hsl(213, 29%, 24%); border: 2px solid white; color: white;">{{emp.address}}</textarea>
+                        </div>
+
+                        <div class="col-sm-12">
+
+                            <button type="submit" class="btn btn-outline-success bg-dark rounded-pill  form-control bg-success text-light mb-3">Save
+                                changes</button>
+                        </div>
+
+                    </div>
+                    .
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

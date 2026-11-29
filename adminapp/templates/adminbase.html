@@ -1,0 +1,355 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- [Head] start -->
+
+<head>
+  <title>Admin Dashboard</title>
+  <!-- [Meta] -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   
+
+
+  <!-- [Favicon] icon -->
+  <link rel="icon" href="http://127.0.0.1:8000/static/img/filenexus.png" type="image/x-icon">
+
+  <!-- data tables css -->
+  <link rel="stylesheet" href="{% static 'admin/assets/css/plugins/dataTables.bootstrap5.min.css' %}">
+  <!-- [Google Font] Family -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+    id="main-font-link">
+  <!-- [Tabler Icons] https://tablericons.com -->
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/tabler-icons.min.css' %}">
+  <!-- [Feather Icons] https://feathericons.com -->
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/feather.css' %}">
+  <!-- [Font Awesome Icons] https://fontawesome.com/icons -->
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/fontawesome.css' %}">
+  <!-- [Material Icons] https://fonts.google.com/icons -->
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/material.css' %}">
+  <!-- [Template CSS Files] -->
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style.css' %}" id="main-style-link">
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style-preset.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- footer -->
+
+
+  <!-- Note: submenu (Departments / Employee) open-close is handled natively
+       by menu_click() inside pcoded.js - no extra script needed here. -->
+
+
+</head>
+<!-- [Head] end -->
+<!-- [Body] Start -->
+
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+  <!-- [ Pre-loader ] start -->
+  <div class="loader-bg">
+    <div class="loader-track">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+  <!-- [ Pre-loader ] End -->
+  <!-- [ Sidebar Menu ] start -->
+  <nav class="pc-sidebar  " style="background-color: #193E61;">
+    <div class="navbar-wrapper">
+      <div class="m-header mt-5 mb-4 ">
+        <a href="{% url 'login' %}" class="b-brand text-light">
+          <!-- ========   Change your logo from here   ============ -->
+          FileNexus <img src="http://127.0.0.1:8000/static/img/filenexus.png" class="p-2 rounded-5" style="background-color: hsl(213, 48%, 10%); height: 140px;" alt="">
+  
+        </a>
+      </div>
+      <div class="navbar-content">
+        <ul class="pc-navbar">
+          <li class="pc-item">
+            <a href="{% url 'admindash' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-dashboard text-light"></i></span>
+              <span class="pc-mtext text-light">Dashboard</span>
+            </a>
+          </li>
+
+          <li class="pc-item pc-caption text-light">
+            <label>Manage</label>
+            <i class="ti ti-dashboard"></i>
+          </li>
+
+          <!-- Categrories -->
+          <li class="pc-item pc-hasmenu">
+            <a href="#!" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-color-swatch text-light"></i></span>
+              <span class="pc-mtext text-light">Departments</span><span class="pc-arrow text-light"><i
+                  data-feather="chevron-right "></i></span>
+            </a>
+            <ul class="pc-submenu ">
+              <li class="pc-item "><a class="pc-link text-light" href="{% url 'adddept' %}">Add Departments</a></li>
+              <li class="pc-item"><a class="pc-link text-light" href="{% url 'viewdept' %}">View Departments</a></li>
+            </ul>
+          </li>
+
+
+          <!-- -->
+          <li class="pc-item pc-hasmenu">
+            <a href="#!" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-users text-light"></i></span>
+              <span class="pc-mtext text-light">Employee</span><span class="pc-arrow text-light"><i
+                  data-feather="chevron-right "></i></span>
+            </a>
+            <ul class="pc-submenu">
+              <li class="pc-item"><a class="pc-link text-light" href="{% url 'addemp' %}">Add Employee</a></li>
+              <li class="pc-item"><a class="pc-link text-light" href="{% url 'viewemp' %}">View Employees</a></li>
+            </ul>
+          </li>
+
+          <li class="pc-item">
+            <a href="{% url 'allfiles' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-typography text-light"></i></span>
+              <span class="pc-mtext text-light">All  files</span>
+            </a>
+          </li>
+
+
+
+          <li class="pc-item pc-caption text-light">
+            <label>Actions</label>
+            <i class="ti ti-news"></i>
+          </li>
+          <li class="pc-item">
+            <a href="{% url 'adminpass' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-lock text-light"></i></span>
+              <span class="pc-mtext text-light">Change Password</span>
+            </a>
+          </li>
+          <li class="pc-item">
+            <a href="{% url 'adminlogout' %}" class="pc-link">
+              <span class="pc-micon"> <i class="ti ti-power text-light"></i></span>
+              <span class="pc-mtext text-light ">Logout</span>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+  <!-- [ Sidebar Menu ] end --> <!-- [ Header Topbar ] start -->
+  <header class="pc-header " style="background-color: #130739;">
+    <div class="header-wrapper"> <!-- [Mobile Media Block] start -->
+      <div class="me-auto pc-mob-drp">
+        <ul class="list-unstyled">
+          <!-- ======= Menu collapse Icon ===== -->
+          <li class="pc-h-item pc-sidebar-collapse">
+            <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+              <i class="ti ti-menu-2 text-light"></i>
+            </a>
+          </li>
+          <li class="pc-h-item pc-sidebar-popup">
+            <a href="#" class="pc-head-link ms-0" id="mobile-collapse">
+              <i class="ti ti-menu-2 text-light"></i>
+            </a>
+          </li>
+          <li class="dropdown pc-h-item d-inline-flex d-md-none">
+            <a class="pc-head-link dropdown-toggle arrow-none m-0" data-bs-toggle="dropdown" href="#" role="button"
+              aria-haspopup="false" aria-expanded="false">
+              <i class="ti ti-search "></i>
+            </a>
+            <div class="dropdown-menu pc-h-dropdown drp-search">
+              <form class="px-3">
+                <div class="form-group mb-0 d-flex align-items-center">
+                  <i data-feather="search"></i>
+                  <input type="search" class="form-control border-0 shadow-none" placeholder="Search here. . .">
+                </div>
+              </form>
+            </div>
+          </li>
+          <li class="pc-h-item d-none d-md-inline-flex">
+            <form class="header-search">
+              <i data-feather="search" class="icon-search"></i>
+              <input type="search" class="form-control" placeholder="Search here. . .">
+            </form>
+          </li>
+        </ul>
+      </div>
+      <!-- [Mobile Media Block end] -->
+      <div class="ms-auto">
+        <ul class="list-unstyled">
+
+          <li class="pc-h-item">
+            <a href="#" class="pc-head-link ms-0" id="theme-toggle-btn" title="Toggle dark / light theme">
+              <i class="ti ti-moon text-light" id="theme-toggle-icon"></i>
+            </a>
+          </li>
+
+          <li class="dropdown pc-h-item header-user-profile">
+            <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button"
+              aria-haspopup="false" data-bs-auto-close="outside" aria-expanded="false">
+              <img src="{% static 'admin/assets/images/user/avatar-2.jpg' %}" alt="user-image" class="user-avtar">
+              <span class="text-light">{{adminid}}</span>
+            </a>
+            <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+              <div class="dropdown-header">
+                <div class="d-flex mb-1">
+                  <div class="flex-shrink-0">
+                    <img src="{% static 'admin/assets/images/user/avatar-2.jpg' %}" alt="user-image"
+                      class="user-avtar wid-35">
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-1 ">Admin</h6>
+                    <span>{{adminid}}</span>
+                  </div>
+                  <!-- LOGOUT -->
+                  <a href="{% url 'adminlogout' %}" class="pc-head-link bg-transparent"><i
+                      class="ti ti-power text-danger"></i></a>
+                </div>
+              </div>
+
+              <div class="tab-content" id="mysrpTabContent">
+                <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel" aria-labelledby="drp-t1"
+                  tabindex="0">
+                  <a href="{% url 'adminpass' %}" class="dropdown-item">
+                    <i class="ti ti-lock"></i>
+                    <span>Change Password</span>
+                  </a>
+
+                  <a href="{% url 'adminlogout' %}" class="dropdown-item">
+                    <i class="ti ti-power"></i>
+                    <span>Logout</span>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <!-- [ Header ] end -->
+
+
+
+  <!-- [ Main Content ] start -->
+  <div class="pc-container">
+    <div class="pc-content">
+      {% block admin %}
+
+      {% endblock %}
+    </div>
+  </div>
+  <!-- [ Main Content ] end -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col-sm my-1">
+          <p class="m-0">GP Mirzapur &#9829; developed by <a href="https://linkedin.com/in/vijay"
+              target="_blank">Vijay kumar prajapati</a>.</p>
+        </div>
+        <div class="col-auto my-1">
+          <ul class="list-inline footer-link mb-0">
+            <li class="list-inline-item"><a href="{% url 'login' %}">Home</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- [Page Specific JS] start -->
+  <script src="{% static 'admin/assets/js/plugins/apexcharts.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/pages/dashboard-default.js' %}"></script>
+  <!-- [Page Specific JS] end -->
+  <!-- Required Js -->
+  <script src="{% static 'admin/assets/js/plugins/popper.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/simplebar.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/bootstrap.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/fonts/custom-font.js' %}"></script>
+  <script src="{% static 'admin/assets/js/pcoded.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/feather.min.js' %}"></script>
+
+
+
+
+
+  <script>layout_change('light');</script>
+
+
+
+
+  <script>change_box_container('false');</script>
+
+
+
+  <script>layout_rtl_change('false');</script>
+
+
+  <script>preset_change("preset-1");</script>
+
+
+  <script>font_change("Public-Sans");</script>
+
+  <script>
+    // Apply saved theme (dark / light) on page load, and wire up the toggle button.
+    (function () {
+      var savedTheme = localStorage.getItem('pc-admin-theme') || 'light';
+
+      function applyTheme(theme) {
+        // layout_change() is defined in pcoded.js and already handles
+        // updating data-pc-theme on <body> plus swapping logos etc.
+        layout_change(theme === 'dark' ? 'dark' : 'default');
+        var icon = document.getElementById('theme-toggle-icon');
+        if (icon) {
+          icon.classList.remove('ti-moon', 'ti-sun');
+          icon.classList.add(theme === 'dark' ? 'ti-sun' : 'ti-moon');
+        }
+      }
+
+      applyTheme(savedTheme);
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.getElementById('theme-toggle-btn');
+        if (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var current = localStorage.getItem('pc-admin-theme') || 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('pc-admin-theme', next);
+            applyTheme(next);
+          });
+        }
+      });
+    })();
+  </script>
+
+  <script src="{% static 'admin/assets/js/plugins/sweetalert2.all.min.js' %}"></script>
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      }
+    });
+    Toast.fire({
+      icon: '{{message.tags}}',
+      title: '{{message}}'
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+</body>
+<!-- [Body] end -->
+
+</html>

@@ -1,0 +1,32 @@
+{% extends 'adminbase.html' %}
+
+{% load static %}
+
+{% block admin %}
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="card shadow rounded-3 p-2 " style="background-color: hsl(254, 78%, 13%);">
+            
+                        <h1 class="text-light"><i class="fa fa-building text-light ms-3 shadow border p-3 rounded-3 f-2x"  style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> &nbsp; &nbsp; &nbsp; Add Department</h1>
+          </div>
+
+        </div>
+        <div class="col-sm-4 mx-auto">
+            <div class="card p-4 shadow" style="background-color: hsl(209, 59%, 24%);">
+                <h1 class="text-light">Add Department</h1>
+
+                               <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <label for="deft" class="form-label text-light">Department name :</label>
+                    <input type="text" name="dept_name" id="dept" class="form-control border-light text-light" style="background-color:hsl(209, 59%, 24%); border: 2px solid" placeholder="Department name" required>
+                    <button class="btn btn-primary mt-4 w-100 rounded-pill" type="submit">Add</button>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+{% endblock %}

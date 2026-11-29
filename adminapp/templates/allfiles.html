@@ -1,0 +1,45 @@
+{% extends 'adminbase.html' %}
+
+{% load static %}
+
+{% block admin %}
+
+
+<div class="row">
+    <div class="card shadow p-3" style="background-color: hsl(209, 59%, 24%);">
+        <h1 class="text-light"> <i class="fa fa-file text-light ms-3 shadow border p-3 rounded-3 f-2x"
+                style="background-color:hsla(214, 30%, 24%, 0.449) ;"></i> All Your Files</h1>
+
+    </div>
+    <div class="col-sm-12">
+        <table class="table border " style="background-color: hsl(209, 59%, 24%); ">
+            <tr class="text-light" style="background-color: hsl(208, 57%, 12%); ">
+                <th class="text-light">S.no</th>
+                <th class="text-light">File NO</th>
+                <th class="text-light">Title</th>
+                <th class="text-light">Subject</th>
+                <th class="text-light">Initiated by</th>
+                <th class="text-light">Current Holder</th>
+                <th class="text-light">Status</th>
+                <th class="text-light">File Attachment</th>
+
+            </tr>
+
+            {% for f in files %}
+            <tr>
+                <td class="text-light">{{forloop.counter}}</td>
+                <td class="text-light">{{f.file_no}}</td>
+                <td class="text-light">{{f.title}}</td>
+                <td class="text-light">{{f.subject}}</td>
+                <td class="text-light"> {{ f.initiated_by.name}}</td>
+                <td class="text-light">{{f.current_holder.name}}</td>
+                <td class="text-light">{{f.status}}</td>
+                <td class="text-light">{% if f.file_attachment %}<a href="{{ f.file_attachment.url }}" target="_blank"
+                        class="btn btn-primary btn-sm bg-dark text-light rounded-pill">View</a>{% else %}<span
+                        class="text-muted">No attachment</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}
