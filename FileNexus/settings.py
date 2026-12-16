@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-q2!(u26p=r=bi2=vm!+ydbzzi3@$oge#^g^^wtpeolhn5r3cbe
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['filenexus.up.railway.app']
+ALLOWED_HOSTS = []
 
 
 # Application definition
